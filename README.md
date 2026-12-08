@@ -1,4 +1,3 @@
-
 # Online Retail Customer Segmentation
 
 This project performs customer segmentation on the "Online Retail II" dataset from the UCI Machine Learning Repository. The primary goal is to group customers based on their purchasing habits across different product categories.
@@ -29,13 +28,42 @@ With product categories established, customers are segmented based on their spen
 
 ---
 
+## 📈 Results
+
+* **Data:** 1,067,371 transactions, 5,942 customers and 5,699 unique product descriptions (2009–2011).
+* **Product categories (TF-IDF + MiniBatchKMeans, k = 4):** chosen over CountVectorizer (k = 3) because its clusters were cleaner. Category 2 spend is near zero most of the year and spikes in November, which confirms it is the Christmas range.
+* **Customer segments (K-Means, k = 4)**, by median share of each customer's spend:
+
+| Segment | Customers | General items | Bags | Christmas | Other decor |
+|---|---|---|---|---|---|
+| Generalists | 4,287 | 89% | 2% | 0% | 3% |
+| Christmas buyers | – | 67% | 1% | 23% | 4% |
+| Decor buyers | – | 67% | 1% | 2% | 25% |
+| Bag buyers | – | 53% | 36% | 0% | 1% |
+
+* **Validation:** Agglomerative (Ward) clustering gives the same four-segment structure.
+* **Use:** most customers buy general items; the three smaller segments are natural targets for seasonal (Christmas), bag and home-decor campaigns.
+
+![Median share of spend per category for each segment](images/segment-profiles-heatmap.png)
+
+![Monthly spend per product category](images/monthly-spend-by-category.png)
+
+---
+
 ## 📊 Dataset
 
 * **Name**: Online Retail II Data Set
 * **Source**: [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/datasets/Online+Retail+II)
-* **Note**: The notebook (`Online_retail_Segmentation_by_buying_category.ipynb`) automatically downloads the required `online_retail_II.xlsx` file.
+* **Note**: `customer_segmentation.ipynb` downloads `online_retail_II.xlsx` itself, so the data is not stored in this repo.
 
 
+
+## How to Run
+
+```bash
+pip install -r requirements.txt
+jupyter notebook customer_segmentation.ipynb
+```
 
 ## Dependencies
 * pandas
